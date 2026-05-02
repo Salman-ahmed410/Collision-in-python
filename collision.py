@@ -29,25 +29,28 @@ sprite1 = Sprite(pygame.Color("Red"),20,30)
 sprite1.rect.x,sprite1.rect.y = random.randint(0,screenW - sprite1.rect.width),random.randint(0,screenH - sprite1.rect.height)
 sprite2 = Sprite(pygame.Color("Blue"),20,30)
 sprite2.rect.x,sprite2.rect.y = random.randint(0,screenW - sprite2.rect.width),random.randint(0,screenH - sprite2.rect.height)
+all_sprites.add(sprite1, sprite2)
 
 running,won = True,False
 clock = pygame.time.Clock()
 while running:
     for event in pygame.event.get():
-        if event.type == pygame.QUIT or event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            runnning = False
-        if not won:
-            keys = pygame.key.get_pressed()
-            xchange = (keys[pygame.K_a] - keys[pygame.K_d]) * MOVEspeed
-            ychange = (keys[pygame.K_s] - keys[pygame.K_w]) * MOVEspeed
-            sprite1.move(xchange,ychange)
-            if sprite1.rect.colliderect(sprite2.rect):
-                won = True
-        screen.blit(backgroundIMG,(0,0))
-        all_sprites.draw(screen)
-        if won:
-            text = font.render("You Win!",True,pygame.Color("white"))
-            screen.blit(text,(screenW//2 - text.get_width()//2,screenH//2 - text.get_height()//2))
-        pygame.display.flip()
-        clock.tick(90)
+        if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
+            running = False
+
+    if not won:
+        keys = pygame.key.get_pressed()
+        xchange = (keys[pygame.K_a] - keys[pygame.K_d]) * MOVEspeed
+        ychange = (keys[pygame.K_s] - keys[pygame.K_w]) * MOVEspeed
+        sprite1.move(xchange,ychange)
+        if sprite1.rect.colliderect(sprite2.rect):
+            won = True
+
+    screen.blit(backgroundIMG,(0,0))
+    all_sprites.draw(screen)
+    if won:
+        text = font.render("You Win!",True,pygame.Color("white"))
+        screen.blit(text,(screenW//2 - text.get_width()//2,screenH//2 - text.get_height()//2))
+    pygame.display.flip()
+    clock.tick(90)
 pygame.quit()              
